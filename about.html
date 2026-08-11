@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | DriveSim Pro</title>
+  <meta name="description" content="Learn about our mission, cutting-edge simulator technology, and our modern approach to driver training.">
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .about-hero {
+      padding: 160px 0 80px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+    }
+    
+    .about-hero h1 {
+      font-size: 48px;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    
+    .about-hero p {
+      font-size: 20px;
+      color: #A0AEC0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .mission-section {
+      padding: 80px 0;
+      background: var(--bg-color);
+      text-align: center;
+    }
+
+    .mission-statement {
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--primary);
+      max-width: 900px;
+      margin: 0 auto;
+      font-family: var(--font-heading);
+    }
+
+    [data-theme="dark"] .mission-statement {
+      color: #fff;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin: 80px 0;
+    }
+
+    .approach-image {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin: 64px 0;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 32px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .stat-box h3 {
+      font-size: 40px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+    .team-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 24px;
+      border: 4px solid var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 768px) {
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root">
+    
+    <section class="about-hero">
+      <div class="container animate-fade-up">
+        <h1>Redefining Driver Education</h1>
+        <p>Combining state-of-the-art simulation technology with expert instruction to create safer, more confident drivers.</p>
+      </div>
+    </section>
+
+    <section class="mission-section">
+      <div class="container animate-fade-up">
+        <h2 class="mission-statement">"Our mission is to eliminate the anxiety and danger of early driving practice by utilizing zero-risk immersive simulation, data-driven theory prep, and world-class instruction."</h2>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        
+        <div class="approach-grid animate-fade-up">
+          <div>
+            <h2 style="font-size: 36px; margin-bottom: 24px;">Our Training Approach</h2>
+            <p style="margin-bottom: 16px; font-size: 18px;">We believe the traditional model of driver training is outdated. Putting an absolute beginner into live traffic causes unnecessary stress and limits the types of situations they can safely experience.</p>
+            <p style="margin-bottom: 16px; font-size: 18px;">Our hybrid approach starts in the classroom with interactive theory, moves to the simulator for safe procedural practice, and finishes in the real car only when the student has proven they are ready via our Readiness Score.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Simulator Training" class="approach-image">
+        </div>
+
+        <div class="stats-container animate-fade-up" style="animation-delay: 0.2s;">
+          <div class="stat-box">
+            <h3>98%</h3>
+            <p>First-Time Pass Rate</p>
+          </div>
+          <div class="stat-box">
+            <h3>50k+</h3>
+            <p>Simulator Hours</p>
+          </div>
+          <div class="stat-box">
+            <h3>25+</h3>
+            <p>Expert Instructors</p>
+          </div>
+          <div class="stat-box">
+            <h3>10k+</h3>
+            <p>Students Passed</p>
+          </div>
+        </div>
+
+        <div class="approach-grid animate-fade-up" style="flex-direction: row-reverse;">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Theory Prep" class="approach-image">
+          <div>
+            <h2 style="font-size: 36px; margin-bottom: 24px;">Theory Preparation Methodology</h2>
+            <p style="margin-bottom: 16px; font-size: 18px;">Passing the theory test shouldn't just be about memorizing answers. It's about understanding the road.</p>
+            <p style="margin-bottom: 16px; font-size: 18px;">Our platform uses spaced repetition learning, interactive hazard perception clips, and a constantly updating DVSA question bank to ensure you don't just pass the test—you retain the knowledge for life.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-color);">
+      <div class="container animate-fade-up">
+        <div class="section-header text-center">
+          <h2 class="section-title">Our Expert Instructors</h2>
+          <p class="section-subtitle">Learn from professionals with years of advanced driving and instruction experience.</p>
+        </div>
+        
+        <div class="team-grid">
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Instructor" class="team-image">
+            <h3 style="margin-bottom: 4px;">David Miller</h3>
+            <p style="color: var(--accent); font-weight: 500;">Head of Simulation</p>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Instructor" class="team-image">
+            <h3 style="margin-bottom: 4px;">Sarah Chen</h3>
+            <p style="color: var(--accent); font-weight: 500;">Lead Theory Instructor</p>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Instructor" class="team-image">
+            <h3 style="margin-bottom: 4px;">James Wilson</h3>
+            <p style="color: var(--accent); font-weight: 500;">Senior Driving Coach</p>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Instructor" class="team-image">
+            <h3 style="margin-bottom: 4px;">Emma Thompson</h3>
+            <p style="color: var(--accent); font-weight: 500;">Student Success Manager</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section animate-fade-up">
+      <div class="container">
+        <h2>Experience the Difference</h2>
+        <p>Join the next generation of safe, confident drivers.</p>
+        <div style="display: flex; gap: 16px; justify-content: center;">
+          <a href="signup.html" class="btn btn-primary" style="background: #fff; color: var(--primary) !important;">Enroll Today</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="js/components.js"></script>
+</body>
+</html>

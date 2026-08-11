@@ -1,0 +1,151 @@
+/*
+  auth.css
+  Styles for Login and Signup pages
+*/
+
+body {
+  padding-top: 0 !important;
+  background-color: var(--bg-color);
+}
+
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.auth-form-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.auth-image-side {
+  flex: 1;
+  background: var(--primary);
+  display: none; /* hidden on mobile */
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .auth-image-side {
+    display: block;
+  }
+}
+
+.auth-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.auth-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(11,19,43,0.8) 0%, rgba(0,168,232,0.6) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px;
+  color: #fff;
+}
+
+.auth-overlay h2 {
+  color: #fff;
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.auth-overlay p {
+  color: rgba(255,255,255,0.8);
+  font-size: 18px;
+}
+
+.auth-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 32px;
+}
+
+[data-theme="dark"] .auth-logo {
+  color: #fff;
+}
+
+.auth-title {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+}
+
+.auth-form {
+  background: var(--surface);
+  padding: 40px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.auth-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.auth-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.back-to-home {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.back-to-home:hover {
+  color: var(--primary);
+}
+
+[data-theme="dark"] .back-to-home:hover {
+  color: #fff;
+}

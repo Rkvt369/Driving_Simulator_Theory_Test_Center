@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theory Tests | DriveSim Pro</title>
+  <meta name="description" content="Prepare for your driving theory test with our advanced mock tests, hazard perception clips, and readiness score tracking.">
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .theory-hero {
+      padding: 160px 0 100px;
+      background: var(--primary);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .theory-hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 168, 232, 0.1));
+      pointer-events: none;
+    }
+
+    .test-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .category-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(0, 168, 232, 0.1);
+      color: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .cat-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .preview-interface {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin: 64px auto;
+      max-width: 900px;
+    }
+
+    .preview-header {
+      background: var(--bg-color);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .preview-body {
+      padding: 40px;
+    }
+
+    .question-box {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 32px;
+    }
+
+    [data-theme="dark"] .question-box {
+      color: #fff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .option {
+      padding: 16px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    .option.correct {
+      background: rgba(46, 204, 113, 0.1);
+      border-color: var(--success);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      background: var(--bg-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .option.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .readiness-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin: 80px 0;
+    }
+
+    .readiness-text h2 {
+      color: #fff;
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .readiness-text p {
+      color: #A0AEC0;
+      font-size: 18px;
+    }
+
+    .readiness-stat {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 32px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .tip-card {
+      padding: 24px;
+      background: var(--bg-color);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .readiness-banner {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root">
+    
+    <section class="theory-hero">
+      <div class="container animate-fade-up">
+        <h1 style="color: #fff; font-size: 56px; margin-bottom: 24px; max-width: 800px;">Pass Your Theory Test First Time. Guaranteed.</h1>
+        <p style="color: #A0AEC0; font-size: 20px; max-width: 600px; margin-bottom: 40px;">Interactive hazard perception, constantly updated DVSA questions, and AI-driven weak-point analysis.</p>
+        <a href="signup.html" class="btn btn-primary" style="background: #fff; color: var(--primary) !important;">Start Free Mock Test</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center animate-fade-up">
+          <h2 class="section-title">Comprehensive Study Modules</h2>
+          <p class="section-subtitle">We break down the highway code into digestible, interactive modules.</p>
+        </div>
+
+        <div class="test-categories">
+          <div class="category-card animate-fade-up">
+            <div class="cat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            </div>
+            <h3>Road Signs & Markings</h3>
+            <p style="margin-top: 8px;">Master the visual language of the road, from regulatory signs to complex junction markings.</p>
+            <div class="cat-meta">
+              <span>120 Questions</span>
+              <span style="color: var(--accent);">Start Module →</span>
+            </div>
+          </div>
+          
+          <div class="category-card animate-fade-up" style="animation-delay: 0.1s;">
+            <div class="cat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="M12 2a10 10 0 0 1 0 20"/></svg>
+            </div>
+            <h3>Hazard Perception</h3>
+            <p style="margin-top: 8px;">Interactive video clips designed to train your reaction time to developing hazards.</p>
+            <div class="cat-meta">
+              <span>34 CGI Clips</span>
+              <span style="color: var(--accent);">Start Module →</span>
+            </div>
+          </div>
+
+          <div class="category-card animate-fade-up" style="animation-delay: 0.2s;">
+            <div class="cat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <h3>Rules of the Road</h3>
+            <p style="margin-top: 8px;">Speed limits, stopping distances, documentation, and general highway code rules.</p>
+            <div class="cat-meta">
+              <span>250 Questions</span>
+              <span style="color: var(--accent);">Start Module →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-color);">
+      <div class="container">
+        <div class="section-header text-center animate-fade-up">
+          <h2 class="section-title">Sleek, Distraction-Free Interface</h2>
+          <p class="section-subtitle">Our testing interface is designed to mimic the official DVSA system while providing better explanations.</p>
+        </div>
+
+        <div class="preview-interface animate-fade-up">
+          <div class="preview-header">
+            <span style="color: var(--text-muted);">Question 14 of 50</span>
+            <span style="color: var(--primary);">Time: 34:12</span>
+          </div>
+          <div class="preview-body">
+            <div class="question-box">
+              You are driving in heavy rain. Your steering suddenly becomes very light. What should you do?
+            </div>
+            <div class="options-list">
+              <div class="option">
+                <div class="option-letter">A</div>
+                <div>Brake firmly to reduce speed</div>
+              </div>
+              <div class="option">
+                <div class="option-letter">B</div>
+                <div>Steer heavily from side to side</div>
+              </div>
+              <div class="option correct">
+                <div class="option-letter">C</div>
+                <div>Ease off the accelerator</div>
+              </div>
+              <div class="option">
+                <div class="option-letter">D</div>
+                <div>Accelerate to push the tires through the water</div>
+              </div>
+            </div>
+            <div style="margin-top: 32px; padding: 16px; background: rgba(46, 204, 113, 0.1); border-left: 4px solid var(--success); border-radius: 4px;">
+              <strong style="color: var(--success); display: block; margin-bottom: 8px;">Correct!</strong>
+              <p style="font-size: 14px; margin: 0;">Your steering becoming light in heavy rain is a sign of aquaplaning (the tires surfing on a layer of water). Easing off the accelerator allows the tires to regain grip naturally. Braking or steering sharply can cause a skid.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="container animate-fade-up">
+          <div class="readiness-banner">
+            <div class="readiness-text">
+              <h2>The Readiness Score</h2>
+              <p style="margin-bottom: 24px;">Don't waste money failing your theory test. Our dashboard calculates your Readiness Score based on your performance across all modules. Once your score hits 85%, you are statistically guaranteed to pass.</p>
+              <a href="dashboard.html" class="btn btn-primary" style="background: #fff; color: var(--primary) !important;">View Sample Dashboard</a>
+            </div>
+            <div class="readiness-stat">
+              <div style="font-size: 64px; font-weight: 700; color: var(--success); margin-bottom: 8px;">99.2%</div>
+              <p style="color: #fff; margin: 0;">Pass rate for students who achieved an 85% Readiness Score on our platform.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="section-header text-center animate-fade-up">
+          <h2 class="section-title">Preparation Tips</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card animate-fade-up">
+            <h4 style="margin-bottom: 8px;">Don't Cram</h4>
+            <p style="font-size: 14px;">Spaced repetition is key. Doing 20 minutes of practice every day for a month is significantly more effective than studying for 10 hours the day before.</p>
+          </div>
+          <div class="tip-card animate-fade-up" style="animation-delay: 0.1s;">
+            <h4 style="margin-bottom: 8px;">Understand, Don't Memorize</h4>
+            <p style="font-size: 14px;">The DVSA often changes the exact wording of questions. If you understand the underlying rule, you'll get the answer right regardless of how it's phrased.</p>
+          </div>
+          <div class="tip-card animate-fade-up" style="animation-delay: 0.2s;">
+            <h4 style="margin-bottom: 8px;">Click Early for Hazards</h4>
+            <p style="font-size: 14px;">In the hazard perception test, click as soon as you see a developing hazard, and click again a second later just in case your first click was too early to register.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+  <script src="js/components.js"></script>
+</body>
+</html>

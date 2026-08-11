@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Driving Tips | DriveSim Pro</title>
+  <meta name="description" content="Expert driving tips, road safety advice, and theory test guides from our professional instructors.">
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .blog-header {
+      padding: 140px 0 60px;
+      text-align: center;
+      background: var(--bg-color);
+    }
+    
+    .blog-header h1 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .category-filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+
+    .blog-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .blog-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .blog-content {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .blog-title {
+      font-size: 20px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .blog-title {
+      color: #fff;
+    }
+
+    .blog-excerpt {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .blog-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .blog-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--border);
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root">
+    
+    <section class="blog-header">
+      <div class="container animate-fade-up">
+        <h1>Driving Tips & Expert Advice</h1>
+        <p style="font-size: 18px; color: var(--text-muted);">Stay updated with the latest road safety tips, theory guides, and simulator news.</p>
+        
+        <div class="category-filters">
+          <button class="filter-btn active">All Articles</button>
+          <button class="filter-btn">Theory Prep</button>
+          <button class="filter-btn">Driving Tips</button>
+          <button class="filter-btn">Simulator</button>
+          <button class="filter-btn">Road Safety</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="blog-grid">
+          
+          <!-- Post 1 -->
+          <article class="blog-card animate-fade-up">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80" alt="Night Driving" class="blog-image">
+            <div class="blog-content">
+              <div>
+                <span class="blog-tag">Driving Tips</span>
+                <h2 class="blog-title">5 Essential Tips for Safe Night Driving</h2>
+                <p class="blog-excerpt">Driving at night presents unique challenges. Learn how to manage glare, adjust your speed, and stay alert on dark roads.</p>
+              </div>
+              <div class="blog-footer">
+                <div class="blog-author">
+                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" alt="David Miller" class="author-img">
+                  <span>David Miller</span>
+                </div>
+                <span>Oct 12, 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 2 -->
+          <article class="blog-card animate-fade-up" style="animation-delay: 0.1s;">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Theory Test" class="blog-image">
+            <div class="blog-content">
+              <div>
+                <span class="blog-tag">Theory Prep</span>
+                <h2 class="blog-title">How to Master the Hazard Perception Test</h2>
+                <p class="blog-excerpt">Struggling with hazard perception? Discover the 'three-click' method that ensures you score maximum points without getting penalized.</p>
+              </div>
+              <div class="blog-footer">
+                <div class="blog-author">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Sarah Chen" class="author-img">
+                  <span>Sarah Chen</span>
+                </div>
+                <span>Oct 05, 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 3 -->
+          <article class="blog-card animate-fade-up" style="animation-delay: 0.2s;">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80" alt="Simulator" class="blog-image">
+            <div class="blog-content">
+              <div>
+                <span class="blog-tag">Simulator</span>
+                <h2 class="blog-title">Why Simulator Training is the Future of Driving</h2>
+                <p class="blog-excerpt">Explore the science behind procedural memory and why practicing in a zero-risk simulator creates safer drivers.</p>
+              </div>
+              <div class="blog-footer">
+                <div class="blog-author">
+                  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" alt="James Wilson" class="author-img">
+                  <span>James Wilson</span>
+                </div>
+                <span>Sep 28, 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 4 -->
+          <article class="blog-card animate-fade-up">
+            <img src="https://images.unsplash.com/photo-1473220464584-633b47f08df4?auto=format&fit=crop&w=600&q=80" alt="Highway" class="blog-image">
+            <div class="blog-content">
+              <div>
+                <span class="blog-tag">Road Safety</span>
+                <h2 class="blog-title">Understanding Stopping Distances in Wet Weather</h2>
+                <p class="blog-excerpt">Rain drastically alters how your car behaves. Learn exactly how much extra space you need to leave when the roads are wet.</p>
+              </div>
+              <div class="blog-footer">
+                <div class="blog-author">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="Emma Thompson" class="author-img">
+                  <span>Emma Thompson</span>
+                </div>
+                <span>Sep 15, 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 5 -->
+          <article class="blog-card animate-fade-up" style="animation-delay: 0.1s;">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="City Traffic" class="blog-image">
+            <div class="blog-content">
+              <div>
+                <span class="blog-tag">Driving Tips</span>
+                <h2 class="blog-title">Clutch Control: Finding the Biting Point</h2>
+                <p class="blog-excerpt">Stalling at junctions? Follow this step-by-step guide to mastering your clutch control and pulling away smoothly every time.</p>
+              </div>
+              <div class="blog-footer">
+                <div class="blog-author">
+                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" alt="David Miller" class="author-img">
+                  <span>David Miller</span>
+                </div>
+                <span>Sep 02, 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Post 6 -->
+          <article class="blog-card animate-fade-up" style="animation-delay: 0.2s;">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Test Day" class="blog-image">
+            <div class="blog-content">
+              <div>
+                <span class="blog-tag">Theory Prep</span>
+                <h2 class="blog-title">What to Expect on Your Theory Test Day</h2>
+                <p class="blog-excerpt">Feeling anxious about the test center? We break down exactly what happens from the moment you walk through the doors.</p>
+              </div>
+              <div class="blog-footer">
+                <div class="blog-author">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Sarah Chen" class="author-img">
+                  <span>Sarah Chen</span>
+                </div>
+                <span>Aug 21, 2026</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        
+        <div style="text-align: center;">
+          <button class="btn btn-secondary">Load More Articles</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="js/components.js"></script>
+</body>
+</html>
