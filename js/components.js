@@ -3,7 +3,7 @@
   Handles rendering of Header, Footer, Theme Toggling, RTL and Mobile Menu.
 */
 
-const APP_NAME = "DriveSim Pro";
+const APP_NAME = "SimDrive";
 
 const iconTheme = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
 const iconRTL = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16"/><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>`;
@@ -32,8 +32,7 @@ const renderHeader = () => {
           <a href="dashboard.html" class="${currentPath.includes('dashboard') ? 'active' : ''}">Dashboard</a>
           
           <div class="mobile-only-actions" style="display: none; flex-direction: column; gap: 16px; margin-top: 24px; width: 100%;">
-            <a href="login.html" class="btn btn-secondary" style="width: 100%;">Login</a>
-            <a href="simulator.html" class="btn btn-primary" style="width: 100%;">Book Session</a>
+            <a href="signup.html" class="btn btn-primary" style="width: 100%;">Sign Up</a>
           </div>
         </nav>
 
@@ -41,11 +40,10 @@ const renderHeader = () => {
           <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
             ${iconTheme}
           </button>
-          <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">
-            ${iconRTL}
+          <button class="icon-btn" id="rtl-toggle" title="Toggle RTL" style="font-size:13px;font-weight:700;letter-spacing:.5px;min-width:42px">
+             RTL
           </button>
-          <a href="login.html" class="btn-text" style="margin: 0 12px; font-weight: 500;">Login</a>
-          <a href="simulator.html" class="btn btn-primary">Book Session</a>
+          <a href="signup.html" class="btn btn-primary">Sign Up</a>
           <button class="hamburger" id="hamburger-menu">
             <span></span>
             <span></span>
@@ -139,11 +137,14 @@ const setupInteractions = () => {
   document.documentElement.setAttribute('dir', storedDir);
 
   if (rtlToggle) {
+    // Sync button label to current state
+    rtlToggle.textContent = storedDir === 'rtl' ? 'LTR' : 'RTL';
     rtlToggle.addEventListener('click', () => {
       const currentDir = document.documentElement.getAttribute('dir');
       const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
       document.documentElement.setAttribute('dir', newDir);
       localStorage.setItem('dir', newDir);
+      rtlToggle.textContent = newDir === 'rtl' ? 'LTR' : 'RTL';
     });
   }
 

@@ -1,18 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulator Practice | DriveSim Pro</title>
-  <meta name="description" content="Practice in zero-risk hyper-realistic driving simulators. Master scenarios like city driving, night driving, and hazard awareness.">
+  <title>Simulator Practice | SimDrive</title>
+  <meta name="description"
+    content="Practice in zero-risk hyper-realistic driving simulators. Master scenarios like city driving, night driving, and hazard awareness.">
   <link rel="stylesheet" href="css/global.css">
   <style>
     .sim-hero {
       padding: 160px 0 100px;
       text-align: center;
-      background: var(--bg-color);
+      position: relative;
+      overflow: hidden;
+      background-color: #0B132B;
     }
-    
+
+    .sim-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      filter: brightness(0.3);
+    }
+
+    .sim-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sim-hero h1,
+    .sim-hero h2 {
+      color: #fff;
+    }
+
+    .sim-hero p {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
     .sim-hero-image {
       max-width: 100%;
       border-radius: var(--radius-lg);
@@ -147,20 +175,23 @@
       .pricing-grid {
         grid-template-columns: 1fr;
       }
+
       .pricing-card.popular {
         transform: none;
       }
     }
   </style>
 </head>
+
 <body>
   <div id="app-root">
-    
+
     <section class="sim-hero">
+      <div class="sim-hero-bg"></div>
       <div class="container animate-fade-up">
         <h1 style="font-size: 48px; margin-bottom: 24px;">Master the Road in Zero-Risk Simulation</h1>
-        <p style="font-size: 20px; max-width: 700px; margin: 0 auto;">Experience realistic driving dynamics, weather conditions, and traffic scenarios before you ever step into a real car.</p>
-        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80" alt="High-Tech Driving Simulator" class="sim-hero-image">
+        <p style="font-size: 20px; max-width: 700px; margin: 0 auto;">Experience realistic driving dynamics, weather
+          conditions, and traffic scenarios before you ever step into a real car.</p>
       </div>
     </section>
 
@@ -168,26 +199,30 @@
       <div class="container">
         <div class="section-header text-center animate-fade-up">
           <h2 class="section-title">Training Scenarios</h2>
-          <p class="section-subtitle">Our simulators are equipped with over 50 specific scenarios designed to teach procedural memory and hazard awareness.</p>
+          <p class="section-subtitle">Our simulators are equipped with over 50 specific scenarios designed to teach
+            procedural memory and hazard awareness.</p>
         </div>
-        
+
         <div class="scenarios-grid">
           <div class="scenario-card animate-fade-up" style="animation-delay: 0.1s;">
-            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="City Driving" class="scenario-image">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80"
+              alt="City Driving" class="scenario-image">
             <div class="scenario-content">
               <h3 style="margin-bottom: 12px;">Complex City Driving</h3>
               <p>Navigate dense urban environments with unpredictable pedestrians, cyclists, and heavy traffic.</p>
             </div>
           </div>
           <div class="scenario-card animate-fade-up" style="animation-delay: 0.2s;">
-            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80" alt="Night Driving" class="scenario-image">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80"
+              alt="Night Driving" class="scenario-image">
             <div class="scenario-content">
               <h3 style="margin-bottom: 12px;">Night & Weather</h3>
               <p>Safely experience the challenges of driving in heavy rain, fog, snow, and complete darkness.</p>
             </div>
           </div>
           <div class="scenario-card animate-fade-up" style="animation-delay: 0.3s;">
-            <img src="https://images.unsplash.com/photo-1473220464584-633b47f08df4?auto=format&fit=crop&w=600&q=80" alt="Highway" class="scenario-image">
+            <img src="https://images.pexels.com/photos/36452672/pexels-photo-36452672.jpeg" alt="Highway"
+              class="scenario-image">
             <div class="scenario-content">
               <h3 style="margin-bottom: 12px;">Motorways & Lane Changes</h3>
               <p>Practice high-speed merging, lane discipline, and overtaking procedures safely.</p>
@@ -203,7 +238,7 @@
           <h2 class="section-title">Simulator Packages</h2>
           <p class="section-subtitle">Choose the package that fits your current skill level.</p>
         </div>
-        
+
         <div class="pricing-grid">
           <!-- Package 1 -->
           <div class="pricing-card animate-fade-up">
@@ -211,10 +246,22 @@
             <p>Perfect for absolute beginners to learn basic car control.</p>
             <div class="price">£45<span>/session</span></div>
             <ul class="pricing-features">
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 60 Minutes Simulator Time</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 1-on-1 Instructor Guidance</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic Controls Module</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Performance Report</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> 60 Minutes Simulator Time</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> 1-on-1 Instructor Guidance</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Basic Controls Module</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Performance Report</li>
             </ul>
             <a href="signup.html" class="btn btn-secondary" style="width: 100%;">Book Now</a>
           </div>
@@ -226,11 +273,26 @@
             <p>Comprehensive training to drastically reduce real-world lesson time.</p>
             <div class="price">£399<span>/10 sessions</span></div>
             <ul class="pricing-features">
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 10 x 60 Min Sessions</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Access to all Scenarios</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced Hazard Perception</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Dashboard Telemetry Sync</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Readiness Score Tracking</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> 10 x 60 Min Sessions</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Access to all Scenarios</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Advanced Hazard Perception</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Dashboard Telemetry Sync</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Readiness Score Tracking</li>
             </ul>
             <a href="signup.html" class="btn btn-primary" style="width: 100%;">Book Now</a>
           </div>
@@ -241,10 +303,22 @@
             <p>For experienced learners aiming to eliminate bad habits before the test.</p>
             <div class="price">£120<span>/3 sessions</span></div>
             <ul class="pricing-features">
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> 3 x 60 Min Sessions</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Strict Mock Test Environments</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> AI Driving Fault Detection</li>
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Final Readiness Audit</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> 3 x 60 Min Sessions</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Strict Mock Test Environments</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> AI Driving Fault Detection</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg> Final Readiness Audit</li>
             </ul>
             <a href="signup.html" class="btn btn-secondary" style="width: 100%;">Book Now</a>
           </div>
@@ -258,19 +332,22 @@
         <div class="section-header text-center animate-fade-up">
           <h2 class="section-title">Frequently Asked Questions</h2>
         </div>
-        
+
         <div class="faq-grid">
           <div class="faq-item animate-fade-up">
             <h4>Does simulator time count as real driving lessons?</h4>
-            <p>While it doesn't replace the need for real-world driving, simulator time drastically reduces the number of on-road lessons required by building muscle memory and procedural knowledge safely.</p>
+            <p>While it doesn't replace the need for real-world driving, simulator time drastically reduces the number
+              of on-road lessons required by building muscle memory and procedural knowledge safely.</p>
           </div>
           <div class="faq-item animate-fade-up" style="animation-delay: 0.1s;">
             <h4>Will I get motion sickness?</h4>
-            <p>Our simulators use advanced 6-DOF motion platforms that perfectly sync visual and physical movement, minimizing latency and drastically reducing the chance of motion sickness compared to VR headsets.</p>
+            <p>Our simulators use advanced 6-DOF motion platforms that perfectly sync visual and physical movement,
+              minimizing latency and drastically reducing the chance of motion sickness compared to VR headsets.</p>
           </div>
           <div class="faq-item animate-fade-up" style="animation-delay: 0.2s;">
             <h4>Can I practice manual and automatic?</h4>
-            <p>Yes! All our simulators are equipped with realistic clutch pedals, H-pattern shifters, and automatic gear selectors. You can switch between configurations instantly.</p>
+            <p>Yes! All our simulators are equipped with realistic clutch pedals, H-pattern shifters, and automatic gear
+              selectors. You can switch between configurations instantly.</p>
           </div>
         </div>
       </div>
@@ -279,4 +356,5 @@
   </div>
   <script src="js/components.js"></script>
 </body>
+
 </html>

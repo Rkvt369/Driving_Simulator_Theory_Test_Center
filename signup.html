@@ -3,10 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Account | DriveSim Pro</title>
-  <meta name="description" content="Sign up for DriveSim Pro to start your driving journey.">
+  <title>Create Account | SimDrive</title>
+  <meta name="description" content="Sign up for SimDrive to start your driving journey.">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .auth-controls {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 9999;
+    }
+    .auth-ctrl-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+    }
+    .auth-ctrl-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.08);
+    }
+  </style>
 </head>
 <body>
   <div id="app-root">
@@ -21,7 +54,7 @@
         <div class="auth-header animate-fade-up">
           <a href="index.html" class="auth-logo">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M5 5l1.5 1.5"/><path d="M17.5 17.5L19 19"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M5 19l1.5-1.5"/><path d="M17.5 6.5L19 5"/></svg>
-            DriveSim Pro
+            SimDrive
           </a>
           <h1 class="auth-title">Create an Account</h1>
           <p class="auth-subtitle">Join thousands of students who passed their test first time.</p>
@@ -78,6 +111,31 @@
 
     </div>
   </div>
+  <!-- Floating Controls -->
+  <div class="auth-controls">
+    <button class="auth-ctrl-btn" id="theme-toggle" title="Toggle Theme">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
+    <button class="auth-ctrl-btn" id="rtl-toggle" title="Toggle RTL/LTR">RTL</button>
+  </div>
+
   <script src="js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rtlBtn = document.getElementById('rtl-toggle');
+      if (rtlBtn) {
+        const isRTL = localStorage.getItem('dir') === 'rtl';
+        document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+        rtlBtn.textContent = isRTL ? 'LTR' : 'RTL';
+        rtlBtn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('dir');
+          const next = current === 'rtl' ? 'ltr' : 'rtl';
+          document.documentElement.setAttribute('dir', next);
+          localStorage.setItem('dir', next);
+          rtlBtn.textContent = next === 'rtl' ? 'LTR' : 'RTL';
+        });
+      }
+    });
+  </script>
 </body>
 </html>

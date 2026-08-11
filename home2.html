@@ -1,32 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DriveSim Pro | The Complete Learning Journey</title>
-  <meta name="description" content="Discover the DriveSim Pro method: Learn, Practice, Test, Track, and Get Ready.">
+  <title>SimDrive | The Complete Learning Journey</title>
+  <meta name="description" content="Discover the SimDrive method: Learn, Practice, Test, Track, and Get Ready.">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/home.css">
   <style>
     /* Home 2 Specific Styles */
     .journey-hero {
-      padding: 140px 0 100px;
+      padding: 200px 0 140px;
       text-align: center;
-      background: var(--bg-color);
+      position: relative;
+      overflow: hidden;
+      background-color: #0B132B;
     }
-    
+
+    .journey-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      filter: brightness(0.35);
+    }
+
+    .journey-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
     .journey-hero h1 {
-      font-size: 52px;
-      max-width: 800px;
-      margin: 0 auto 24px;
+      color: #fff;
     }
-    
+
     .journey-hero p {
-      font-size: 20px;
-      max-width: 600px;
-      margin: 0 auto 40px;
+      color: rgba(255, 255, 255, 0.75);
     }
-    
+
     .journey-steps-banner {
       display: flex;
       justify-content: center;
@@ -34,7 +48,7 @@
       flex-wrap: wrap;
       margin-bottom: 64px;
     }
-    
+
     .journey-tag {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -43,76 +57,89 @@
       font-weight: 600;
       color: var(--primary);
       box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
     }
-    
+
+    [data-theme="dark"] .journey-tag {
+      color: #E2E8F0;
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
     .journey-tag.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
-    
+
     .journey-section {
       padding: 80px 0;
       border-top: 1px solid var(--border);
     }
-    
+
     .journey-section:nth-child(even) .container {
       display: flex;
       flex-direction: row-reverse;
       gap: 64px;
       align-items: center;
     }
-    
+
     .journey-section:nth-child(odd) .container {
       display: flex;
       gap: 64px;
       align-items: center;
     }
-    
+
     .journey-content {
       flex: 1;
     }
-    
+
     .journey-image {
       flex: 1;
+      max-width: 480px;
+      height: 340px;
+      object-fit: cover;
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
     }
-    
+
     .testimonials {
       background: var(--primary);
       color: #fff;
       padding: 100px 0;
       text-align: center;
     }
-    
+
     .testimonial-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 32px;
       margin-top: 48px;
     }
-    
+
     .testimonial-card {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 32px;
       border-radius: var(--radius-md);
       text-align: left;
+      display: flex;
+      flex-direction: column;
     }
-    
+
     .testimonial-card p {
       color: #E2E8F0;
       font-style: italic;
       margin-bottom: 24px;
+      flex-grow: 1;
     }
-    
+
     .testimonial-author {
       display: flex;
       align-items: center;
       gap: 16px;
     }
-    
+
     .author-avatar {
       width: 48px;
       height: 48px;
@@ -124,26 +151,31 @@
       font-weight: bold;
       color: #fff;
     }
-    
+
     @media (max-width: 1024px) {
+
       .journey-section:nth-child(even) .container,
       .journey-section:nth-child(odd) .container {
         flex-direction: column;
       }
+
       .testimonial-grid {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
+
 <body>
   <div id="app-root">
-    
+
     <section class="journey-hero">
+      <div class="journey-hero-bg"></div>
       <div class="container animate-fade-up">
         <h1>The Complete Driving Journey, Reimagined.</h1>
-        <p>From your first theory question to the moment you hold your license, DriveSim Pro guides you every step of the way.</p>
-        
+        <p>From your first theory question to the moment you hold your license, SimDrive guides you every step of the
+          way.</p>
+
         <div class="journey-steps-banner">
           <div class="journey-tag">Learn</div>
           <div class="journey-tag">Practice</div>
@@ -151,8 +183,9 @@
           <div class="journey-tag">Track</div>
           <div class="journey-tag active">Get Ready</div>
         </div>
-        
-        <a href="signup.html" class="btn btn-primary" style="padding: 16px 32px; font-size: 18px;">Start Your Journey</a>
+
+        <a href="signup.html" class="btn btn-primary" style="padding: 16px 32px; font-size: 18px;">Start Your
+          Journey</a>
       </div>
     </section>
 
@@ -160,16 +193,21 @@
     <section class="journey-section">
       <div class="container animate-fade-up">
         <div class="journey-content">
-          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 1: Learn</span>
+          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 1:
+            Learn</span>
           <h2 style="font-size: 40px; margin: 16px 0;">Interactive Theory Prep</h2>
-          <p style="font-size: 18px; margin-bottom: 24px;">Don't just read the highway code—experience it. Our interactive theory modules use engaging visualizations and spaced repetition to ensure you actually understand the rules of the road.</p>
+          <p style="font-size: 18px; margin-bottom: 24px;">Don't just read the highway code—experience it. Our
+            interactive theory modules use engaging visualizations and spaced repetition to ensure you actually
+            understand the rules of the road.</p>
           <ul style="margin-bottom: 32px;">
-            <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">✓ Official DVSA revision bank</li>
+            <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">✓ Official DVSA revision bank
+            </li>
             <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">✓ Smart flashcards</li>
           </ul>
           <a href="theory.html" class="btn btn-secondary">Explore Theory Tests</a>
         </div>
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Learning Theory" class="journey-image">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+          alt="Learning Theory" class="journey-image">
       </div>
     </section>
 
@@ -177,12 +215,15 @@
     <section class="journey-section">
       <div class="container animate-fade-up">
         <div class="journey-content">
-          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 2: Practice</span>
+          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 2:
+            Practice</span>
           <h2 style="font-size: 40px; margin: 16px 0;">Zero-Risk Simulator Training</h2>
-          <p style="font-size: 18px; margin-bottom: 24px;">Build muscle memory before you ever turn a real key. Our professional simulators let you master clutch control, steering, and situational awareness safely.</p>
+          <p style="font-size: 18px; margin-bottom: 24px;">Build muscle memory before you ever turn a real key. Our
+            professional simulators let you master clutch control, steering, and situational awareness safely.</p>
           <a href="simulator.html" class="btn btn-secondary">View Simulator Specs</a>
         </div>
-        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Simulator Practice" class="journey-image">
+        <img src="https://images.pexels.com/photos/14262293/pexels-photo-14262293.jpeg" alt="Simulator Practice"
+          class="journey-image">
       </div>
     </section>
 
@@ -190,11 +231,14 @@
     <section class="journey-section">
       <div class="container animate-fade-up">
         <div class="journey-content">
-          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 3: Test</span>
+          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 3:
+            Test</span>
           <h2 style="font-size: 40px; margin: 16px 0;">Mock Testing Under Pressure</h2>
-          <p style="font-size: 18px; margin-bottom: 24px;">Simulate the real test environment. From timed theory mock exams to strict simulator driving tests graded by advanced AI algorithms.</p>
+          <p style="font-size: 18px; margin-bottom: 24px;">Simulate the real test environment. From timed theory mock
+            exams to strict simulator driving tests graded by advanced AI algorithms.</p>
         </div>
-        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="Mock Test" class="journey-image">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
+          alt="Mock Test" class="journey-image">
       </div>
     </section>
 
@@ -202,12 +246,15 @@
     <section class="journey-section" style="background: var(--bg-color);">
       <div class="container animate-fade-up">
         <div class="journey-content">
-          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 4 & 5: Track & Get Ready</span>
+          <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Step 4 &
+            5: Track & Get Ready</span>
           <h2 style="font-size: 40px; margin: 16px 0;">The Student Dashboard</h2>
-          <p style="font-size: 18px; margin-bottom: 24px;">All your data in one place. Watch your Readiness Score increase as you complete modules, so you know exactly when you're prepared to pass your real test.</p>
+          <p style="font-size: 18px; margin-bottom: 24px;">All your data in one place. Watch your Readiness Score
+            increase as you complete modules, so you know exactly when you're prepared to pass your real test.</p>
           <a href="dashboard.html" class="btn btn-primary">Preview Dashboard</a>
         </div>
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Student Dashboard" class="journey-image">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+          alt="Student Dashboard" class="journey-image">
       </div>
     </section>
 
@@ -215,11 +262,13 @@
     <section class="testimonials">
       <div class="container animate-fade-up">
         <h2 style="color: #fff; font-size: 36px; margin-bottom: 16px;">Don't just take our word for it</h2>
-        <p style="color: #A0AEC0; font-size: 18px; max-width: 600px; margin: 0 auto;">Hear from students who passed first time using the DriveSim Pro method.</p>
-        
+        <p style="color: #A0AEC0; font-size: 18px; max-width: 600px; margin: 0 auto;">Hear from students who passed
+          first time using the SimDrive method.</p>
+
         <div class="testimonial-grid">
           <div class="testimonial-card">
-            <p>"The simulator training meant that when I got into a real car for the first time, I already knew exactly how to use the clutch. I passed with only 2 minor faults!"</p>
+            <p>"The simulator training meant that when I got into a real car for the first time, I already knew exactly
+              how to use the clutch. I passed with only 2 minor faults!"</p>
             <div class="testimonial-author">
               <div class="author-avatar">SJ</div>
               <div>
@@ -229,7 +278,8 @@
             </div>
           </div>
           <div class="testimonial-card">
-            <p>"Having all my theory practice and hazard perception tests in one dashboard alongside my practical readiness score gave me so much confidence."</p>
+            <p>"Having all my theory practice and hazard perception tests in one dashboard alongside my practical
+              readiness score gave me so much confidence."</p>
             <div class="testimonial-author">
               <div class="author-avatar">MR</div>
               <div>
@@ -239,7 +289,8 @@
             </div>
           </div>
           <div class="testimonial-card">
-            <p>"I was terrified of driving. The zero-risk environment of the simulator helped me overcome my anxiety before I even hit the real road."</p>
+            <p>"I was terrified of driving. The zero-risk environment of the simulator helped me overcome my anxiety
+              before I even hit the real road."</p>
             <div class="testimonial-author">
               <div class="author-avatar">EL</div>
               <div>
@@ -255,4 +306,5 @@
   </div>
   <script src="js/components.js"></script>
 </body>
+
 </html>

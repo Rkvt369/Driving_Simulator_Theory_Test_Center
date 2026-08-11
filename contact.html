@@ -3,14 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us | DriveSim Pro</title>
-  <meta name="description" content="Get in touch with DriveSim Pro for inquiries, bookings, and support.">
+  <title>Contact Us | SimDrive</title>
+  <meta name="description" content="Get in touch with SimDrive for inquiries, bookings, and support.">
   <link rel="stylesheet" href="css/global.css">
   <style>
     .contact-hero {
       padding: 160px 0 80px;
       text-align: center;
-      background: var(--bg-color);
+      position: relative;
+      overflow: hidden;
+      background-color: #0B132B;
+    }
+
+    .contact-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      filter: brightness(0.3);
+    }
+
+    .contact-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-hero h1 {
+      color: #fff;
+    }
+
+    .contact-hero p {
+      color: rgba(255,255,255,0.75);
     }
     
     .contact-grid {
@@ -101,6 +126,7 @@
   <div id="app-root">
     
     <section class="contact-hero">
+      <div class="contact-hero-bg"></div>
       <div class="container animate-fade-up">
         <h1 style="font-size: 48px; margin-bottom: 16px;">Get in Touch</h1>
         <p style="font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto;">Have questions about our simulator packages, theory test platform, or just want to chat? We're here to help.</p>

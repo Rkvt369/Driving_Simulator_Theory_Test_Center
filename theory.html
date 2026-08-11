@@ -3,27 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Theory Tests | DriveSim Pro</title>
+  <title>Theory Tests | SimDrive</title>
   <meta name="description" content="Prepare for your driving theory test with our advanced mock tests, hazard perception clips, and readiness score tracking.">
   <link rel="stylesheet" href="css/global.css">
   <style>
     .theory-hero {
       padding: 160px 0 100px;
-      background: var(--primary);
       color: #fff;
       position: relative;
       overflow: hidden;
+      background-color: #0B132B;
     }
-    
-    .theory-hero::after {
-      content: '';
+
+    .theory-hero-bg {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: 50%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(0, 168, 232, 0.1));
-      pointer-events: none;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      filter: brightness(0.3);
+    }
+
+    .theory-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .theory-hero h1, .theory-hero h2 {
+      color: #fff;
+    }
+
+    .theory-hero p {
+      color: rgba(255,255,255,0.75);
     }
 
     .test-categories {
@@ -40,6 +52,7 @@
       padding: 32px;
       transition: var(--transition);
       cursor: pointer;
+      text-align: center;
     }
 
     .category-card:hover {
@@ -57,7 +70,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 24px;
+      margin: 0 auto 24px;
     }
 
     .cat-meta {
@@ -202,6 +215,7 @@
   <div id="app-root">
     
     <section class="theory-hero">
+      <div class="theory-hero-bg"></div>
       <div class="container animate-fade-up">
         <h1 style="color: #fff; font-size: 56px; margin-bottom: 24px; max-width: 800px;">Pass Your Theory Test First Time. Guaranteed.</h1>
         <p style="color: #A0AEC0; font-size: 20px; max-width: 600px; margin-bottom: 40px;">Interactive hazard perception, constantly updated DVSA questions, and AI-driven weak-point analysis.</p>
