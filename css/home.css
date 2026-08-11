@@ -81,6 +81,24 @@
   gap: 16px;
 }
 
+/* Hero secondary button — always visible on dark hero bg */
+.hero-actions .btn-secondary {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.hero-actions .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.2), 0 0 0 1px rgba(255,255,255,0.3);
+  transform: translateY(-4px) scale(1.02);
+}
+
 .hero-image-wrapper {
   position: relative;
 }
