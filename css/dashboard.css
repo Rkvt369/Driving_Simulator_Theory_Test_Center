@@ -328,3 +328,136 @@ body {
     gap: 24px;
   }
 }
+
+/* Responsive Table Wrapper */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 16px;
+}
+
+/* Profile Form Mobile Stack */
+@media (max-width: 768px) {
+  .profile-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Profile Header details layout */
+.profile-header-details {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 480px) {
+  .profile-header-details {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .user-profile .user-info {
+    display: none !important;
+  }
+}
+
+/* Welcome Banner Actions stacking */
+.welcome-banner-actions {
+  display: flex;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .welcome-banner-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  .welcome-banner-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Booking Page Tab Header stacking */
+.tab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 600px) {
+  .tab-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .tab-header .btn {
+    width: 100%;
+  }
+}
+
+/* Readiness Progress Grid responsiveness */
+.readiness-progress-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .readiness-progress-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Close sidebar button */
+.close-sidebar-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .close-sidebar-btn {
+    display: block !important;
+  }
+}
+
+/* Dashboard RTL Support */
+[dir="rtl"] .dashboard-sidebar {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+[dir="rtl"] .dashboard-main {
+  margin-left: 0;
+  margin-right: 280px;
+}
+
+[dir="rtl"] .header-actions {
+  margin-left: 0 !important;
+  margin-right: auto;
+}
+
+[dir="rtl"] .close-sidebar-btn {
+  margin-left: 0 !important;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .dashboard-sidebar {
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .dashboard-sidebar.open {
+    transform: translateX(0);
+  }
+  [dir="rtl"] .dashboard-main {
+    margin-right: 0;
+  }
+}
+

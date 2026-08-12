@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -204,10 +204,35 @@
     @media (max-width: 768px) {
       .readiness-banner {
         grid-template-columns: 1fr;
-        padding: 32px;
+        padding: 32px 24px;
+        gap: 32px;
       }
       .tips-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .readiness-banner {
+        padding: 24px 16px;
+        gap: 24px;
+        margin: 48px 0;
+      }
+      .readiness-text h2 {
+        font-size: 28px;
+      }
+      .readiness-text p {
+        font-size: 15px;
+      }
+      .readiness-banner .btn {
+        display: flex;
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+        padding: 12px 16px;
+      }
+      .readiness-stat {
+        padding: 24px 16px;
       }
     }
   </style>
@@ -312,17 +337,15 @@
           </div>
         </div>
 
-        <div class="container animate-fade-up">
-          <div class="readiness-banner">
-            <div class="readiness-text">
-              <h2>The Readiness Score</h2>
-              <p style="margin-bottom: 24px;">Don't waste money failing your theory test. Our dashboard calculates your Readiness Score based on your performance across all modules. Once your score hits 85%, you are statistically guaranteed to pass.</p>
-              <a href="dashboard.html" class="btn btn-primary" style="background: #fff; color: var(--primary) !important;">View Sample Dashboard</a>
-            </div>
-            <div class="readiness-stat">
-              <div style="font-size: 64px; font-weight: 700; color: var(--success); margin-bottom: 8px;">99.2%</div>
-              <p style="color: #fff; margin: 0;">Pass rate for students who achieved an 85% Readiness Score on our platform.</p>
-            </div>
+        <div class="readiness-banner animate-fade-up">
+          <div class="readiness-text">
+            <h2>The Readiness Score</h2>
+            <p style="margin-bottom: 24px;">Don't waste money failing your theory test. Our dashboard calculates your Readiness Score based on your performance across all modules. Once your score hits 85%, you are statistically guaranteed to pass.</p>
+            <a href="dashboard.html" class="btn btn-primary" style="background: #fff; color: var(--primary) !important;">View Sample Dashboard</a>
+          </div>
+          <div class="readiness-stat">
+            <div style="font-size: 64px; font-weight: 700; color: var(--success); margin-bottom: 8px;">99.2%</div>
+            <p style="color: #fff; margin: 0;">Pass rate for students who achieved an 85% Readiness Score on our platform.</p>
           </div>
         </div>
         

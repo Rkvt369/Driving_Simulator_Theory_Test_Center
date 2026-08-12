@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -127,6 +127,21 @@
       }
       .stats-container {
         grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 40px 0;
+      }
+      .stat-box {
+        padding: 24px 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .stats-container {
+        gap: 12px;
+        padding: 0 4px;
+      }
+      .stat-box {
+        padding: 20px 8px;
       }
     }
   </style>
